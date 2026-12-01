@@ -1,41 +1,64 @@
 /* UNSEEN EDITORIAL */
 
-.unseen-page {
-    width: 100%;
-    overflow: hidden;
-    background: var(--bg-color);
-    color: var(--text-color);
-}
-
-.unseen-editorial {
-    width: 100%;
-    padding: 35px 7% 30px;
-}
-
-.editorial-stage {
+.unseen-hero {
     position: relative;
     width: 100%;
-    min-height: 680px;
+    min-height: 780px;
+    padding: 30px 5% 25px;
+    overflow: hidden;
 }
 
-/* Editorial Heading */
-
-.editorial-heading {
-    position: absolute;
-    z-index: 2;
-    top: 110px;
-    left: 0;
+.hero-topline {
+    display: flex;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted-color);
 }
 
-.editorial-heading h1 {
+/* Hero Composition */
+
+.hero-composition {
+    position: relative;
+    width: 100%;
+    min-height: 620px;
+    margin-top: 35px;
+}
+
+/* Oversized Typography */
+
+.hero-wordmark {
+    position: relative;
+    z-index: 1;
     margin: 0;
-    font-family: Georgia, serif;
-    font-size: clamp(110px, 14vw, 185px);
-    font-weight: 400;
-    line-height: 0.75;
-    letter-spacing: -10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(150px, 22vw, 360px);
+    font-weight: 900;
+    line-height: 0.78;
+    letter-spacing: -0.07em;
 }
 
-.editorial-heading h1 span {
-    color: #A58D70;
+.hero-wordmark span {
+    display: block;
+    width: fit-content;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Image inside UN */
+
+.word-un {
+    background-image: url("../assets/images/nature/Snowbound.jpg");
+    background-position: center;
+}
+
+/* Image inside SEEN */
+
+.word-seen {
+    background-image: url("../assets/images/nature/Blue-Haze.jpg");
+    background-position: center;
 }
