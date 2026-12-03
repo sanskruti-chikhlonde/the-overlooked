@@ -35,72 +35,162 @@
 
 <main class="unseen-page">
 
-    <!-- Hero -->
-    <section class="unseen-hero" aria-labelledby="unseen-title">
+    <!-- UNSEEN HERO -->
 
-    <div class="hero-topline">
-        <span>THE OVERLOOKED — VISUAL JOURNAL</span>
-        <span>AN EXPLORATION OF THE UNNOTICED</span>
-    </div>
+<section class="unseen-hero">
 
-    <div class="hero-stage">
+    <img
+        src="assets/images/unseen-img/Unseen-hero-img.png"
+        alt=""
+        class="unseen-hero-image"
+    >
 
-        <!-- Left Content -->
+    <div class="unseen-hero-overlay"></div>
 
-        <div class="hero-copy">
+    <div class="unseen-hero-content">
 
-            <span class="hero-eyebrow">
-                A DIFFERENT WAY OF SEEING
-            </span>
+        <!-- Editorial Statement -->
+        <div class="unseen-hero-copy">
+            <p>LOOK CLOSER. SEE DIFFERENTLY.</p>
 
-            <h1 id="unseen-title" class="hero-title">
-                NOTICE
-                <span>THE</span>
-                <span>UNSEEN.</span>
-            </h1>
-
-            <p class="hero-description">
-                There is beauty in the details we often overlook.
-                Slow down, look closer, and discover a world
-                hiding in plain sight.
-            </p>
-
-            <a href="#unseen-gallery" class="hero-link">
-                EXPLORE THE UNSEEN
-                <span>↗</span>
-            </a>
-
+            <h2>
+                There is more<br>
+                than meets the eye.
+            </h2>
         </div>
 
+        <!-- Main Typography -->
+        <h1 class="unseen-hero-title">UNSEEN</h1>
 
-        <!-- Right Image -->
-
-        <div class="hero-visual">
-
-            <img
-                src="assets/images/home/nature/Blue-Haze.jpg"
-                alt="Layers of distant mountains fading into a blue haze"
-                class="hero-image"
-            >
-
-            <div class="image-caption">
-                <span>01 — THE QUIET BEAUTY OF NATURE</span>
-                <span>BLUE HAZE</span>
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="hero-bottomline">
-        <span>LOOK CLOSER. FEEL MORE.</span>
-        <span>THINGS WORTH NOTICING. ↘</span>
     </div>
 
 </section>
 
-    <section id="unseen-gallery">
-        <!--gallery-->
+     <section class="art-gallery">
+
+        <!-- Main Photograph -->
+        <div class="art-display">
+
+            <img
+                id="active-image"
+                src="assets/images/unseen-img/butterfly-wing.jpg"
+                alt="Close-up of a butterfly wing"
+            >
+
+            <p class="art-title" id="active-title">
+                Butterfly Wing
+            </p>
+
+        </div>
+
+        <!-- Thumbnail Navigation -->
+        <div class="thumbnail-rail">
+
+            <button class="thumbnail is-active"
+                data-image="butterfly-wing.jpg"
+                data-title="Butterfly Wing">
+                <img src="assets/images/unseen-img/butterfly-wing.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="spider-web.jpg"
+                data-title="Spider Web">
+                <img src="assets/images/unseen-img/spider-web.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="dew-leaf.jpg"
+                data-title="Dew on Leaf">
+                <img src="assets/images/unseen-img/dew-leaf.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="dragonfly-wings.jpg"
+                data-title="Dragonfly Wings">
+                <img src="assets/images/unseen-img/dragonfly-wings.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="leaf-texture.jpg"
+                data-title="Leaf Texture">
+                <img src="assets/images/unseen-img/leaf-texture.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="hoverfly-flower.jpg"
+                data-title="Hoverfly & Flower">
+                <img src="assets/images/unseen-img/hoverfly-flower.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="forest-light.jpg"
+                data-title="Forest Light">
+                <img src="assets/images/unseen-img/forest-light.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="mushroom-raw.jpg"
+                data-title="Mushroom">
+                <img src="assets/images/unseen-img/mushroom-raw.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="cateye.jpg"
+                data-title="Cat Eye">
+                <img src="assets/images/unseen-img/cateye.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="apple.jpg"
+                data-title="Apple">
+                <img src="assets/images/unseen-img/apple.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="coastal-aerial.jpg"
+                data-title="Coastal Aerial">
+                <img src="assets/images/unseen-img/coastal-aerial.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="art-detailing.jpg"
+                data-title="Art Detailing">
+                <img src="assets/images/unseen-img/art-detailing.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="stone-sculpture.jpg"
+                data-title="Stone Sculpture">
+                <img src="assets/images/unseen-img/stone-sculpture.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="wall-art.jpg"
+                data-title="Wall Art">
+                <img src="assets/images/unseen-img/wall-art.jpg" alt="">
+            </button>
+
+            <button class="thumbnail"
+                data-image="sewing-machine.jpg"
+                data-title="Sewing Machine">
+                <img src="assets/images/unseen-img/sewing-machine.jpg" alt="">
+            </button>
+
+        </div>
+
+        <!-- Previous / Next -->
+        <div class="gallery-navigation">
+
+            <button id="previous-image" aria-label="Previous image">
+                ↑
+            </button>
+
+            <button id="next-image" aria-label="Next image">
+                ↓
+            </button>
+
+        </div>
+
     </section>
 
 </main>
