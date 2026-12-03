@@ -1,64 +1,174 @@
 /* UNSEEN EDITORIAL */
 
 .unseen-hero {
-    position: relative;
     width: 100%;
     min-height: 780px;
     padding: 30px 5% 25px;
+    background: var(--bg-color);
+    color: var(--text-color);
     overflow: hidden;
 }
 
+/* Top Label */
+
 .hero-topline {
     display: flex;
+    justify-content: space-between;
     align-items: center;
     font-size: 10px;
     letter-spacing: 2px;
     color: var(--muted-color);
+
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
 }
 
-/* Hero Composition */
+/* MAIN HERO */
 
-.hero-composition {
+.hero-stage {
+    display: grid;
+    grid-template-columns: 0.85fr 1.4fr;
+    align-items: center;
+    gap: 5%;
+
+    max-width: 1700px;
+    margin: 65px auto 55px;
+}
+
+/* LEFT CONTENT */
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    padding: 20px 0;
+}
+
+.hero-eyebrow {
+    display: block;
+    margin-bottom: 28px;
+
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    color: var(--muted-color);
+}
+
+/* MAIN HEADING */
+
+.hero-title {
+    margin: 0;
+
+    font-size: clamp(75px, 8.5vw, 145px);
+    font-weight: 800;
+    line-height: 0.83;
+    letter-spacing: -0.09em;
+}
+
+.hero-title span {
+    display: block;
+}
+
+.hero-title span:nth-child(2) {
+    margin-top: 12px;
+    font-size: 0.55em;
+    letter-spacing: -0.06em;
+}
+
+.hero-title span:nth-child(3) {
+    margin-top: 10px;
+}
+
+/* DESCRIPTION */
+
+.hero-description {
+    max-width: 370px;
+    margin: 35px 0 30px;
+
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted-color);
+}
+
+/* CTA */
+
+.hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--text-color);
+
+    color: var(--text-color);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+
+    transition: gap 0.3s ease;
+}
+
+.hero-link:hover {
+    gap: 38px;
+}
+
+.hero-link span {
+    font-size: 16px;
+}
+
+/* IMAGE */
+
+.hero-visual {
     position: relative;
     width: 100%;
-    min-height: 620px;
-    margin-top: 35px;
+    height: clamp(420px, 42vw, 620px);
+    overflow: hidden;
 }
 
-/* Oversized Typography */
-
-.hero-wordmark {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: clamp(150px, 22vw, 360px);
-    font-weight: 900;
-    line-height: 0.78;
-    letter-spacing: -0.07em;
-}
-
-.hero-wordmark span {
+.hero-image {
     display: block;
-    width: fit-content;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    -webkit-background-clip: text;
-    background-clip: text;
-    background-repeat: no-repeat;
-    background-size: cover;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.8s ease;
 }
 
-/* Image inside UN */
-
-.word-un {
-    background-image: url("../assets/images/nature/Snowbound.jpg");
-    background-position: center;
+.hero-visual:hover .hero-image {
+    transform: scale(1.035);
 }
 
-/* Image inside SEEN */
+/* IMAGE CAPTION */
 
-.word-seen {
-    background-image: url("../assets/images/nature/Blue-Haze.jpg");
-    background-position: center;
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    padding: 18px 20px;
+
+    background: rgba(20, 23, 28, 0.55);
+    color: #fff;
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* BOTTOM LINE */
+
+.hero-bottomline {
+    display: flex;
+    justify-content: space-between;
+
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted-color);
 }
