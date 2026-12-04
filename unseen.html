@@ -68,128 +68,86 @@
 
      <section class="art-gallery">
 
-        <!-- Main Photograph -->
-        <div class="art-display">
-
-            <img
-                id="active-image"
-                src="assets/images/unseen-img/butterfly-wing.jpg"
-                alt="Close-up of a butterfly wing"
-            >
-
-            <p class="art-title" id="active-title">
-                Butterfly Wing
-            </p>
-
+        <!-- Gallery Header -->
+    <div class="gallery-heading">
+        <div>
+            <span>THE ART OF NOTICING</span>
+            <h2>Discover what usually goes unseen.</h2>
         </div>
 
-        <!-- Thumbnail Navigation -->
-        <div class="thumbnail-rail">
+        <p>A CLOSER LOOK AT THE LITTLE THINGS</p>
+    </div>
 
-            <button class="thumbnail is-active"
-                data-image="butterfly-wing.jpg"
-                data-title="Butterfly Wing">
-                <img src="assets/images/unseen-img/butterfly-wing.jpg" alt="">
-            </button>
 
-            <button class="thumbnail"
-                data-image="spider-web.jpg"
-                data-title="Spider Web">
-                <img src="assets/images/unseen-img/spider-web.jpg" alt="">
-            </button>
+    <!-- Gallery Composition -->
+    <div class="gallery-stage">
 
-            <button class="thumbnail"
-                data-image="dew-leaf.jpg"
-                data-title="Dew on Leaf">
-                <img src="assets/images/unseen-img/dew-leaf.jpg" alt="">
-            </button>
+        <!-- Previous Image -->
+        <div class="gallery-item gallery-previous">
 
-            <button class="thumbnail"
-                data-image="dragonfly-wings.jpg"
-                data-title="Dragonfly Wings">
-                <img src="assets/images/unseen-img/dragonfly-wings.jpg" alt="">
-            </button>
+            <div class="gallery-image">
+                <img
+                    id="previous-preview"
+                    src="assets/images/unseen-img/sewing-machine.jpg"
+                    alt="Detailed view of a sewing machine"
+                >
+            </div>
 
-            <button class="thumbnail"
-                data-image="leaf-texture.jpg"
-                data-title="Leaf Texture">
-                <img src="assets/images/unseen-img/leaf-texture.jpg" alt="">
-            </button>
-
-            <button class="thumbnail"
-                data-image="hoverfly-flower.jpg"
-                data-title="Hoverfly & Flower">
-                <img src="assets/images/unseen-img/hoverfly-flower.jpg" alt="">
-            </button>
-
-            <button class="thumbnail"
-                data-image="forest-light.jpg"
-                data-title="Forest Light">
-                <img src="assets/images/unseen-img/forest-light.jpg" alt="">
-            </button>
-
-            <button class="thumbnail"
-                data-image="mushroom-raw.jpg"
-                data-title="Mushroom">
-                <img src="assets/images/unseen-img/mushroom-raw.jpg" alt="">
-            </button>
-
-            <button class="thumbnail"
-                data-image="cateye.jpg"
-                data-title="Cat Eye">
-                <img src="assets/images/unseen-img/cateye.jpg" alt="">
-            </button>
-
-            <button class="thumbnail"
-                data-image="apple.jpg"
-                data-title="Apple">
-                <img src="assets/images/unseen-img/apple.jpg" alt="">
-            </button>
-
-            <button class="thumbnail"
-                data-image="coastal-aerial.jpg"
-                data-title="Coastal Aerial">
-                <img src="assets/images/unseen-img/coastal-aerial.jpg" alt="">
-            </button>
-
-            <button class="thumbnail"
-                data-image="art-detailing.jpg"
-                data-title="Art Detailing">
-                <img src="assets/images/unseen-img/art-detailing.jpg" alt="">
-            </button>
-
-            <button class="thumbnail"
-                data-image="stone-sculpture.jpg"
-                data-title="Stone Sculpture">
-                <img src="assets/images/unseen-img/stone-sculpture.jpg" alt="">
-            </button>
-
-            <button class="thumbnail"
-                data-image="wall-art.jpg"
-                data-title="Wall Art">
-                <img src="assets/images/unseen-img/wall-art.jpg" alt="">
-            </button>
-
-            <button class="thumbnail"
-                data-image="sewing-machine.jpg"
-                data-title="Sewing Machine">
-                <img src="assets/images/unseen-img/sewing-machine.jpg" alt="">
+            <button id="previous-image" class="gallery-control">
+                <span class="control-arrow">←</span>
+                <span class="control-label">PREVIOUS</span>
             </button>
 
         </div>
 
-        <!-- Previous / Next -->
-        <div class="gallery-navigation">
 
-            <button id="previous-image" aria-label="Previous image">
-                ↑
-            </button>
+        <!-- Active Image -->
+        <div class="gallery-item gallery-active">
 
-            <button id="next-image" aria-label="Next image">
-                ↓
+            <div class="gallery-image">
+                <img
+                    id="active-image"
+                    src="assets/images/unseen-img/butterfly-wing.jpg"
+                    alt="Close-up of a butterfly wing"
+                >
+            </div>
+
+            <div class="gallery-information">
+                <h2 class="art-title" id="active-title">
+                    Butterfly Wing
+                </h2>
+
+                <p class="art-category" id="active-category">
+                    NATURE / MACRO
+                </p>
+
+                <p class="art-description" id="active-description">
+                    Intricate patterns hidden within nature.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Next Image -->
+        <div class="gallery-item gallery-next">
+
+            <div class="gallery-image">
+                <img
+                    id="next-preview"
+                    src="assets/images/unseen-img/spider-web.jpg"
+                    alt="Detailed spider web"
+                >
+            </div>
+
+            <button id="next-image" class="gallery-control">
+                <span class="control-label">NEXT</span>
+                <span class="control-arrow">→</span>
             </button>
 
         </div>
+
+    </div>
 
     </section>
 
