@@ -77,3 +77,6 @@ const nextButton = document.getElementById("next-image");
 
 console.log("Active image:", activeImage);
 console.log("Next button:", nextButton);
+
+let currentIndex = 0;
+console.log("Current image:", galleryImages[currentIndex].title);
