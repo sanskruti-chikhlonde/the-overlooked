@@ -98,7 +98,18 @@ showActiveImage();
 // Next Image Button
 nextButton.addEventListener("click", function () {
 
-    currentIndex = currentIndex + 1;
+    currentIndex = (currentIndex + 1) % galleryImages.length;
+
+    showActiveImage();
+    showSideImages();
+
+});
+
+// Previous Image Button
+
+previousButton.addEventListener("click", function () {
+
+    currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
 
     showActiveImage();
     showSideImages();
