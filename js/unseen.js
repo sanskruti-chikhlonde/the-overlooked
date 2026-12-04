@@ -63,3 +63,17 @@ const galleryImages = [
 
 console.log(galleryImages);
 console.log("Total images:", galleryImages.length);
+
+const previousPreview = document.getElementById("previous-preview");
+const activeImage = document.getElementById("active-image");
+const activePreview = document.getElementById("next-preview");
+
+const activeTitle = document.getElementById("active-title");
+const activeCategory = document.getElementById("active-category");
+const activeDescription = document.getElementById("active-description");
+
+const previousButton = document.getElementById("previous-image");
+const nextButton = document.getElementById("next-image");
+
+console.log("Active image:", activeImage);
+console.log("Next button:", nextButton);
