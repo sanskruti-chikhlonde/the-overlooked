@@ -130,3 +130,12 @@ function showSideImages() {
 }
 
 showSideImages();
+
+// Preload Gallery Images
+galleryImages.forEach(function (item) {
+
+    const image = new Image();
+
+    image.src = item.image;
+
+});
