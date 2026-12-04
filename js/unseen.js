@@ -66,7 +66,7 @@ console.log("Total images:", galleryImages.length);
 
 const previousPreview = document.getElementById("previous-preview");
 const activeImage = document.getElementById("active-image");
-const activePreview = document.getElementById("next-preview");
+const nextPreview = document.getElementById("next-preview");
 
 const activeTitle = document.getElementById("active-title");
 const activeCategory = document.getElementById("active-category");
@@ -81,6 +81,7 @@ console.log("Next button:", nextButton);
 let currentIndex = 0;
 console.log("Current image:", galleryImages[currentIndex].title);
 
+// Display Active Image
 function showActiveImage() {
 
     const currentImage = galleryImages[currentIndex];
@@ -88,8 +89,17 @@ function showActiveImage() {
     activeImage.src = currentImage.image;
     activeImage.alt = currentImage.title;
 
-    activeTitle.textContext = currentImage.title;
+    activeTitle.textContent = currentImage.title;
 
 }
 
 showActiveImage();
+
+// Next Image Button
+nextButton.addEventListener("click", function () {
+
+    currentIndex = currentIndex + 1;
+
+    showActiveImage();
+
+});
