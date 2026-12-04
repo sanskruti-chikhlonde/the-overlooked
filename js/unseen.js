@@ -80,3 +80,16 @@ console.log("Next button:", nextButton);
 
 let currentIndex = 0;
 console.log("Current image:", galleryImages[currentIndex].title);
+
+function showActiveImage() {
+
+    const currentImage = galleryImages[currentIndex];
+
+    activeImage.src = currentImage.image;
+    activeImage.alt = currentImage.title;
+
+    activeTitle.textContext = currentImage.title;
+
+}
+
+showActiveImage();
