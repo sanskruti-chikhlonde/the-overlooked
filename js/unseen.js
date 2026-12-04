@@ -101,5 +101,21 @@ nextButton.addEventListener("click", function () {
     currentIndex = currentIndex + 1;
 
     showActiveImage();
+    showSideImages();
 
 });
+
+function showSideImages() {
+
+    const previousIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+    const nextIndex = (currentIndex + 1) % galleryImages.length;
+
+    previousPreview.src = galleryImages[previousIndex].image;
+    previousPreview.alt = galleryImages[previousIndex].title;
+
+    nextPreview.src = galleryImages[nextIndex].image;
+    nextPreview.alt = galleryImages[nextIndex].title;
+
+}
+
+showSideImages();
