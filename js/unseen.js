@@ -61,75 +61,153 @@ const galleryImages = [
     }
 ];
 
-console.log(galleryImages);
-console.log("Total images:", galleryImages.length);
-
-const previousPreview = document.getElementById("previous-preview");
-const activeImage = document.getElementById("active-image");
-const nextPreview = document.getElementById("next-preview");
+function getGalleryImages() {
+    return {
+        previous: document.querySelector(".gallery-previous img"),
+        active: document.querySelector(".gallery-active img"),
+        next: document.querySelector(".gallery-next img")
+    };
+}
 
 const activeTitle = document.getElementById("active-title");
-const activeCategory = document.getElementById("active-category");
-const activeDescription = document.getElementById("active-description");
-
 const previousButton = document.getElementById("previous-image");
 const nextButton = document.getElementById("next-image");
 
-console.log("Active image:", activeImage);
-console.log("Next button:", nextButton);
+const previousSlot = document.querySelector(".gallery-previous");
+const activeSlot = document.querySelector(".gallery-active");
+const nextSlot = document.querySelector(".gallery-next");
+
 
 let currentIndex = 0;
-console.log("Current image:", galleryImages[currentIndex].title);
+let isAnimating = false;
+
+function getGalleryCards() {
+    return {
+        previous: previousSlot.querySelector(".gallery-image"),
+        active: activeSlot.querySelector(".gallery-image"),
+        next: nextSlot.querySelector(".gallery-image")
+    };
+}
 
 // Display Active Image
-function showActiveImage() {
+function renderGallery() {
 
+    const images = getGalleryImages();
+
+    const previousIndex =
+        (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+
+    const nextIndex =
+        (currentIndex + 1) % galleryImages.length;
+
+    const previousImage = galleryImages[previousIndex];
     const currentImage = galleryImages[currentIndex];
+    const nextImage = galleryImages[nextIndex];
 
-    activeImage.src = currentImage.image;
-    activeImage.alt = currentImage.title;
+    images.previous.src = previousImage.image;
+    images.previous.alt = previousImage.title;
+
+    images.active.src = currentImage.image;
+    images.active.alt = currentImage.title;
+
+    images.next.src = nextImage.image;
+    images.next.alt = nextImage.title;
 
     activeTitle.textContent = currentImage.title;
 
 }
 
-showActiveImage();
+renderGallery();
 
-// Next Image Button
-nextButton.addEventListener("click", function () {
+function moveGallery(direction) {
 
-    currentIndex = (currentIndex + 1) % galleryImages.length;
+    if (isAnimating) return;
 
-    showActiveImage();
-    showSideImages();
+    isAnimating = true;
 
-});
+    const cards = getGalleryCards();
+    const oldPositions = new Map();
 
-// Previous Image Button
+    Object.values(cards).forEach(card => {
+        oldPositions.set(card, card.getBoundingClientRect());
+    });
 
-previousButton.addEventListener("click", function () {
+    if (direction === "next") {
 
-    currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+        previousSlot.insertBefore(cards.active, previousButton);
+        activeSlot.insertBefore(cards.next, activeTitle.parentElement);
+        nextSlot.insertBefore(cards.previous, nextButton);
 
-    showActiveImage();
-    showSideImages();
+        currentIndex = (currentIndex + 1) % galleryImages.length;
 
-});
+    } else {
 
-function showSideImages() {
+        nextSlot.insertBefore(cards.active, nextButton);
+        activeSlot.insertBefore(cards.previous, activeTitle.parentElement);
+        previousSlot.insertBefore(cards.next, previousButton);
 
-    const previousIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
-    const nextIndex = (currentIndex + 1) % galleryImages.length;
+        currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+    }
 
-    previousPreview.src = galleryImages[previousIndex].image;
-    previousPreview.alt = galleryImages[previousIndex].title;
+    const newCards = getGalleryCards();
 
-    nextPreview.src = galleryImages[nextIndex].image;
-    nextPreview.alt = galleryImages[nextIndex].title;
+    Object.values(newCards).forEach(card => {
+
+        const oldPosition = oldPositions.get(card);
+        const newPosition = card.getBoundingClientRect();
+
+        const moveX = oldPosition.left - newPosition.left;
+        const moveY = oldPosition.top - newPosition.top;
+
+        const scaleX = oldPosition.width / newPosition.width;
+        const scaleY = oldPosition.height / newPosition.height;
+
+        card.style.transition = "none";
+        card.style.transform = `translate(${moveX}px, ${moveY}px)
+                                scale(${scaleX}, ${scaleY})
+                                `;
+
+    });
+
+    requestAnimationFrame(() => {
+
+        requestAnimationFrame(() => {
+
+            Object.values(newCards).forEach(card => {
+
+                card.style.transition =
+                    "transform 550ms cubic-bezier(0.22, 1, 0.36, 1)";
+
+                card.style.transform = "translate(0, 0)";
+
+            });
+
+        });
+
+    });
+
+    setTimeout(() => {
+
+        Object.values(newCards).forEach(card => {
+            card.style.transition = "";
+            card.style.transform = "";
+        });
+
+        renderGallery();
+
+        isAnimating = false;
+
+    }, 600);
 
 }
 
-showSideImages();
+previousButton.addEventListener("click", () => {
+    moveGallery("previous");
+});
+
+nextButton.addEventListener("click", () => {
+    moveGallery("next");
+});
 
 // Preload Gallery Images
 galleryImages.forEach(function (item) {
