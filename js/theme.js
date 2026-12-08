@@ -6,20 +6,30 @@ if (savedTheme ==="dark") {
 }
 
 function updateThemeButton() {
-    const isDark= document.body.classList.contains("dark-theme");
+    if (!themeToggle) return;
 
-    themeToggle.textContent =isDark ? "the World in colors" : "The World in shadows";
+    const isDark = document.body.classList.contains("dark-theme");
 
-    themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+    themeToggle.textContent = isDark
+        ? "The World in Colors"
+        : "The World in Shadows";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light theme" : "Switch to dark theme"
+    );
 }
 
 updateThemeButton();
 
-themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("dark-theme");
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark-theme");
 
-     const isDark = document.body.classList.contains("dark-theme");
+        const isDark = document.body.classList.contains("dark-theme");
 
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-    updateThemeButton();
-});
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+
+        updateThemeButton();
+    });
+}

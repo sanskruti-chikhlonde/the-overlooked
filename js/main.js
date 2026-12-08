@@ -1,7 +1,8 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
 
-menuToggle.addEventListener("click", () => {
+if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
     mainNav.classList.toggle("active");
 
     const isOpen = mainNav.classList.contains("active");
@@ -10,6 +11,7 @@ menuToggle.addEventListener("click", () => {
     menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
     menuToggle.textContent = isOpen ? "✕" : "☰";
 });
+}
 
 const imageComparison = document.querySelector(".image-comparison");
 const comparisonDark = document.querySelector(".comparison-dark");
