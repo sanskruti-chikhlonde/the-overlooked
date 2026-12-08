@@ -367,7 +367,7 @@ body:not(.dark-theme) .comparison-divider span {
     width: 1px;
     background: #f7f4ee;
     transform: translateX(-50%); 
-    cursor: default;
+    cursor: ew-resize;
     pointer-events: auto;
     touch-action: none;
     cursor: ew-resize;
