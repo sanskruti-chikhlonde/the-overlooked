@@ -19,8 +19,6 @@ const comparisonDivider = document.querySelector(".comparison-divider");
 
 if (imageComparison && comparisonDark && comparisonDivider) {
 
-    console.log("Slider elements:", imageComparison, comparisonDark, comparisonDivider);
-
     let isDragging = false;
 
     function updateComparison(clientX) {
@@ -33,6 +31,8 @@ if (imageComparison && comparisonDark && comparisonDivider) {
         comparisonDark.style.clipPath = `inset(0 0 0 ${position}%)`;
         comparisonDivider.style.left = `${position}%`;
     }
+
+    updateComparison(imageComparison.getBoundingClientRect().left + imageComparison.getBoundingClientRect().width / 2);
 
     comparisonDivider.addEventListener("pointerdown", (event) => {
     isDragging = true;
