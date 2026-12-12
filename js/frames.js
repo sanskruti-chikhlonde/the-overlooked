@@ -119,12 +119,80 @@ function renderFrames(images) {
                 loading="eager"
             >
             <span class="frame-caption">${frame.title}</span>
+            <button class="save-frame" type="button" aria-label="Save ${frame.title}">
+             ♡
+            </button>
         </div>
     `).join("");
 }
 
 renderFrames(frameImages);
 
+const savedFrames = JSON.parse(localStorage.getItem("savedFrames")) || [];
+
+function toggleSavedFrame(frame, card) {
+    const savedIndex = savedFrames.findIndex(
+        item => item.title === frame.title
+    );
+
+    if (savedIndex !== -1) {
+        savedFrames.splice(savedIndex, 1);
+    } else {
+        savedFrames.push(frame);
+    }
+
+    localStorage.setItem("savedFrames", JSON.stringify(savedFrames));
+
+    const isSaved = savedIndex === -1;
+
+    // Update gallery heart
+    const gallerySaveButton = card.querySelector(".save-frame");
+
+    if (gallerySaveButton) {
+        gallerySaveButton.textContent = isSaved ? "♥" : "♡";
+        gallerySaveButton.classList.toggle("saved", isSaved);
+    }
+
+    // Update lightbox heart
+    lightboxSaveButton.textContent = isSaved ? "♥" : "♡";
+    lightboxSaveButton.classList.toggle("saved", isSaved);
+
+    lightboxSaveButton.setAttribute(
+        "aria-label",
+        isSaved ? "Remove from Keeps" : "Save to Keeps"
+    );
+}
+
+framesGrid.querySelectorAll(".frame-card").forEach((card) => {
+    const image = card.querySelector("img");
+    const saveButton = card.querySelector(".save-frame");
+
+    const isSaved = savedFrames.some(
+        item => item.title === image.alt
+    );
+
+    if (isSaved) {
+        saveButton.textContent = "♥";
+        saveButton.classList.add("saved");
+    }
+});
+
+framesGrid.addEventListener("click", (event) => {
+    const saveButton = event.target.closest(".save-frame");
+
+    if (!saveButton) return;
+
+    event.stopPropagation();
+
+    const card = saveButton.closest(".frame-card");
+    const image = card.querySelector("img");
+
+    const frame = frameImages.find(
+        item => item.title === image.alt
+    );
+
+    toggleSavedFrame(frame, card);
+});
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 const frameCards = document.querySelectorAll(".frame-card");
@@ -290,6 +358,7 @@ window.addEventListener("resize", () => {
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector("#lightbox-image");
 const lightboxCaption = document.querySelector("#lightbox-caption");
+const lightboxSaveButton = document.querySelector("#lightbox-save");
 const closeButton = document.querySelector(".lightbox-close");
 const previousButton = document.querySelector(".lightbox-prev");
 const nextButton = document.querySelector(".lightbox-next");
@@ -299,7 +368,11 @@ let currentFrameIndex = 0;
 let availableFrames = [];
 
 frameCards.forEach((card) => {
-    card.addEventListener("click", () => {
+    card.addEventListener("click", (event) => {
+
+        // Don't open lightbox when favourite button is clicked
+        if (event.target.closest(".save-frame")) return;
+        
         availableFrames = Array.from(frameCards).filter((frame) => {
         const image = frame.querySelector("img");
 
@@ -322,9 +395,34 @@ function openLightbox() {
     lightboxImage.alt = image.alt;
     lightboxCaption.textContent = card.querySelector(".frame-caption").textContent;
 
+        const isSaved = savedFrames.some(
+        item => item.title === image.alt
+    );
+
+    lightboxSaveButton.textContent = isSaved ? "♥" : "♡";
+    lightboxSaveButton.setAttribute(
+        "aria-label",
+         isSaved ? "Remove from Keeps" : "Save to Keeps"
+    );
+
+    lightboxSaveButton.classList.toggle("saved", isSaved);
+
     lightbox.classList.add("active");
     document.body.style.overflow = "hidden";
 }
+
+lightboxSaveButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+
+    const card = availableFrames[currentFrameIndex];
+    const image = card.querySelector("img");
+
+    const frame = frameImages.find(
+        item => item.title === image.alt
+    );
+
+    toggleSavedFrame(frame, card);
+});
 
 function closeLightbox() {
     lightbox.classList.remove("active");
