@@ -13,10 +13,23 @@
 }
 
 .perspective-hero-image {
+    position: relative;
     width: 75%;
     height: 560px;
     margin-left: auto;
     overflow: hidden;
+}
+
+.perspective-hero-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        var(--bg-color) 0%,
+        transparent 65%
+    );
+    z-index: 1;
 }
 
 .perspective-hero-image img {
