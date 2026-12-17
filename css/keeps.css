@@ -108,6 +108,47 @@
     transform: rotate(-3deg);
 }
 
+.visual-frame {
+    overflow: hidden;
+}
+
+.visual-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 0;
+}
+
+.visual-frame span {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    left: auto;
+    z-index: 2;
+    font-size: 11px;
+    color: #fff;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.visual-frame p {
+    position: absolute;
+    bottom: 14px;
+    left: 15px;
+    z-index: 2;
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.visual-frame:hover {
+    z-index: 10;
+}
+
 .visual-note {
     position: absolute;
     font-family: Georgia, serif;
@@ -279,4 +320,23 @@
 
 .remove-keep:hover {
     color: var(--text-color);
+}
+
+.visual-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.25),
+        transparent 45%,
+        rgba(0, 0, 0, 0.15)
+    );
+    z-index: 0;
+}
+
+.visual-frame span,
+.visual-frame p {
+    color: #fff;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
 }
