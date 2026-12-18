@@ -13,7 +13,6 @@
 </head>
 
 <body>
-     <main>
 
         <header class="site-header">
                 <a href="index.html" class="logo">THE OVERLOOKED </a>
@@ -34,6 +33,8 @@
                 </button>
 
             </header>
+
+        </main>
 
         <!--Hero section-->
         <section class="hero" aria-labelledby="hero-title">
@@ -177,7 +178,14 @@
             >
         </div>
 
-        <div class="comparison-divider" aria-hidden="true">
+        <div class="comparison-divider" 
+             role="slider"
+             tabindex="0"
+             aria-label="Compare colour and monochrome images"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="50">
+
             <span>↔</span>
         </div>
     </div>
@@ -189,7 +197,7 @@
 
 
     <!-- Footer -->
-    <footer class="site-footer">
+    <footer class= "site-footer">
         <a href="index.html" class="footer-logo">
             THE OVERLOOKED
         </a>
