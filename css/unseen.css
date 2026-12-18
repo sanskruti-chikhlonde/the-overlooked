@@ -159,6 +159,9 @@
     align-items: center;
     gap: 35px;
     width: 100%;
+
+    position: relative;
+    overflow: hidden;
 }
 
 
@@ -166,13 +169,19 @@
 
 .gallery-item {
     min-width: 0;
+    position: relative;
     display: flex;
     flex-direction: column;
 }
 
+.gallery-image {
+    transform-origin: top left;
+    backface-visibility: hidden;
+    will-change: transform, opacity, filter;
+    position: relative;
+}
 
 /* SIDE IMAGES */
-
 .gallery-previous,
 .gallery-next {
     justify-content: center;
@@ -185,7 +194,12 @@
     overflow: hidden;
     opacity: 0.48;
     filter: grayscale(25%) blur(1px);
-    transition: opacity 0.5s ease, filter 0.5s ease;
+    transition: 
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.65s ease,
+        filter 0.65s ease;
+
+    will-change: transform;
 }
 
 .gallery-previous .gallery-image:hover,
@@ -201,6 +215,13 @@
     width: 100%;
     height: 420px;
     overflow: hidden;
+
+    transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.65s ease,
+        filter 0.65s ease;
+
+    will-change: transform;
 }
 
 .gallery-image img {

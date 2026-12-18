@@ -370,7 +370,6 @@ body:not(.dark-theme) .comparison-divider span {
     cursor: ew-resize;
     pointer-events: auto;
     touch-action: none;
-    cursor: ew-resize;
 }
 
 .comparison-divider span {
