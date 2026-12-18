@@ -31,36 +31,33 @@ const img = new Image();
 
 // Create a saved photo card
 function createKeepCard(frame, index) {
-const card = document.createElement("div");
+    const card = document.createElement("div");
 
-card.className = "keep-item";
+    card.className = "keep-item";
 
-card.innerHTML = `
-    <img
-        src="assets/images/${frame.category}/${frame.image}"
-        alt="${frame.title}"
-        loading="lazy"
-    >
-
-    <div class="keep-info">
-        <div>
-            <p>${frame.title}</p>
-            <span>${frame.category.toUpperCase()}</span>
-        </div>
-
+    card.innerHTML = `
         <button
-            class="remove-keep"
+            class="keep-image-button"
             type="button"
             data-index="${index}"
-            aria-label="Remove ${frame.title} from keeps"
+            aria-label="View ${frame.title}"
         >
-            Remove ×
+            <img
+                src="assets/images/${frame.category}/${frame.image}"
+                alt="${frame.title}"
+                loading="lazy"
+            >
         </button>
-    </div>
-`;
 
-return card;
+        <div class="keep-info">
+            <div>
+                <p>${frame.title}</p>
+                <span>${frame.category.toUpperCase()}</span>
+            </div>
+        </div>
+    `;
 
+    return card;
 }
 
 // Render masonry gallery

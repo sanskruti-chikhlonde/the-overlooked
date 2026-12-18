@@ -19,6 +19,7 @@ const comparisonDivider = document.querySelector(".comparison-divider");
 
 if (imageComparison && comparisonDark && comparisonDivider) {
 
+
     let isDragging = false;
 
     function updateComparison(clientX) {
@@ -30,14 +31,33 @@ if (imageComparison && comparisonDark && comparisonDivider) {
 
         comparisonDark.style.clipPath = `inset(0 0 0 ${position}%)`;
         comparisonDivider.style.left = `${position}%`;
+
+        comparisonDivider.setAttribute("aria-valuenow", Math.round(position));
     }
 
-    updateComparison(imageComparison.getBoundingClientRect().left + imageComparison.getBoundingClientRect().width / 2);
+    const initialBounds = imageComparison.getBoundingClientRect();
+    updateComparison(initialBounds.left + initialBounds.width / 2);
 
     comparisonDivider.addEventListener("pointerdown", (event) => {
     isDragging = true;
     event.preventDefault();
+    comparisonDivider.setPointerCapture(event.pointerId);
     updateComparison(event.clientX);
+});
+
+comparisonDivider.addEventListener("keydown", (event) => {
+    let position = parseFloat(comparisonDivider.getAttribute("aria-valuenow"));
+
+    if (event.key === "ArrowRight") position += 2;
+    else if (event.key === "ArrowLeft") position -= 2;
+    else if (event.key === "Home") position = 0;
+    else if (event.key === "End") position = 100;
+    else return;
+
+    event.preventDefault();
+
+    const bounds = imageComparison.getBoundingClientRect();
+    updateComparison(bounds.left + (position / 100) * bounds.width);
 });
 
 imageComparison.addEventListener("pointermove", (event) => {
