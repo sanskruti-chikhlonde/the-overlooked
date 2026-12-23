@@ -2,6 +2,13 @@ const keepsGrid = document.getElementById("keeps-grid");
 const savedCount = document.getElementById("saved-count");
 const keepsEmpty = document.getElementById("keeps-empty");
 
+// Preview elements
+const keepViewer = document.getElementById("keep-viewer");
+const viewerPhoto = document.getElementById("viewer-photo");
+const viewerTitle = document.getElementById("viewer-title");
+const viewerCategory = document.getElementById("viewer-category");
+const viewerClose = document.querySelector(".viewer-close");
+
 // Get saved frames from localStorage
 let savedFrames = JSON.parse(localStorage.getItem("savedFrames")) || [];
 
@@ -50,11 +57,19 @@ function createKeepCard(frame, index) {
         </button>
 
         <div class="keep-info">
-            <div>
-                <p>${frame.title}</p>
-                <span>${frame.category.toUpperCase()}</span>
-            </div>
-        </div>
+    <div>
+        <p>${frame.title}</p>
+        <span>${frame.category.toUpperCase()}</span>
+    </div>
+
+    <button
+        class="remove-keep"
+        type="button"
+        data-index="${index}"
+    >
+        Remove
+    </button>
+</div>
     `;
 
     return card;
@@ -116,20 +131,66 @@ imageDetails.forEach(({ frame, ratio }, index) => {
 
 }
 
-// Remove saved photo
+// Open saved image preview
+function openKeep(index) {
+
+    const frame = savedFrames[index];
+
+    viewerPhoto.src =
+        `assets/images/${frame.category}/${frame.image}`;
+
+    viewerPhoto.alt = frame.title;
+
+    viewerTitle.textContent = frame.title;
+
+    viewerCategory.textContent =
+        frame.category.toUpperCase();
+
+    keepViewer.showModal();
+
+}
+
+// Close image preview
+viewerClose.addEventListener("click", () => {
+    keepViewer.close();
+});
+
+// Close preview when clicking outside
+keepViewer.addEventListener("click", (event) => {
+
+    if (event.target === keepViewer) {
+        keepViewer.close();
+    }
+
+});
+
+// Handle saved image clicks
 keepsGrid.addEventListener("click", (event) => {
 
-const removeButton = event.target.closest(".remove-keep");
+    const removeButton = event.target.closest(".remove-keep");
 
-if (!removeButton) return;
+    if (removeButton) {
 
-const index = Number(removeButton.dataset.index);
+        const index = Number(removeButton.dataset.index);
 
-savedFrames.splice(index, 1);
+        savedFrames.splice(index, 1);
 
-localStorage.setItem("savedFrames", JSON.stringify(savedFrames));
+        localStorage.setItem("savedFrames", JSON.stringify(savedFrames));
 
-renderKeeps();
+        renderKeeps();
+
+        return;
+    }
+
+const imageButton = event.target.closest(".keep-image-button");
+
+    if (imageButton) {
+
+        const index = Number(imageButton.dataset.index);
+
+        openKeep(index);
+
+    }
 
 });
 
