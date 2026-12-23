@@ -13,6 +13,17 @@ if (menuToggle && mainNav) {
 });
 }
 
+// Highlight the current navigation page
+const currentPage = window.location.pathname.split("/").pop() || "index.html";
+
+document.querySelectorAll(".main-nav a").forEach((link) => {
+    const linkPage = link.getAttribute("href");
+
+    if (linkPage === currentPage) {
+        link.setAttribute("aria-current", "page");
+    }
+});
+
 const imageComparison = document.querySelector(".image-comparison");
 const comparisonDark = document.querySelector(".comparison-dark");
 const comparisonDivider = document.querySelector(".comparison-divider"); 

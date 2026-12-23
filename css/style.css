@@ -102,6 +102,32 @@ button {
     color: var(--header-hover);
 }
 
+.main-nav a {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 6px;
+}
+
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--header-hover);
+    transition: width 0.3s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a[aria-current="page"]::after {
+    width: 100%;
+}
+
+.main-nav a[aria-current="page"] {
+    color: var(--header-hover);
+}
+
 .theme-toggle {
     flex-shrink: 0;
     padding: 11px 18px;
